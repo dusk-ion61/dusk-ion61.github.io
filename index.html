@@ -1,0 +1,1043 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>免费软件之家_开源工具下载_电脑手机软件推荐</title>
+<meta name="description" content="免费软件之家整理电脑与手机可用的免费软件，提供开源工具下载、绿色版软件推荐、正版免费替代方案与安装避坑说明，适合学生、办公族和自装系统的用户按需查找。">
+<meta name="keywords" content="开源工具,绿色软件,免费替代方案,软件安装教程,办公效率软件">
+<style>
+:root{
+  --c-primary:#1f4fd8;
+  --c-primary-dark:#143a9e;
+  --c-primary-soft:#e8eefc;
+  --c-accent:#ff6a1f;
+  --c-accent-soft:#fff0e6;
+  --c-ink:#151b2b;
+  --c-ink-2:#3b4459;
+  --c-ink-3:#6b7488;
+  --c-line:#e2e6ef;
+  --c-bg:#f5f7fb;
+  --c-panel:#ffffff;
+  --c-green:#0e9f6e;
+  --c-green-soft:#e5f7f0;
+  --radius:12px;
+  --radius-s:8px;
+  --shadow:0 1px 2px rgba(21,27,43,.06),0 8px 24px rgba(21,27,43,.06);
+  --shadow-s:0 1px 2px rgba(21,27,43,.06);
+  --font:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --head-h:60px;
+  --bar-h:38px;
+  --sticky:calc(var(--head-h) + var(--bar-h));
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--c-bg);color:var(--c-ink);
+  font-family:var(--font);font-size:15px;line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%}
+a{color:var(--c-primary);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3,h4{margin:0;line-height:1.35;font-weight:700}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--c-accent);outline-offset:2px;border-radius:4px}
+
+/* 吸顶公告条 */
+.topbar{
+  position:sticky;top:0;z-index:60;height:var(--bar-h);
+  background:linear-gradient(90deg,#143a9e,#1f4fd8 55%,#3563e9);
+  color:#eaf0ff;font-size:13px;display:flex;align-items:center;
+}
+.topbar .wrap{display:flex;align-items:center;gap:14px;width:100%}
+.topbar .dot{width:7px;height:7px;border-radius:50%;background:#7dffb9;flex:0 0 auto;box-shadow:0 0 0 3px rgba(125,255,185,.25)}
+.topbar .bar-text{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .bar-text b{color:#fff}
+.topbar a{color:#fff;text-decoration:none;border-bottom:1px dashed rgba(255,255,255,.5);font-size:12.5px;white-space:nowrap}
+
+/* 页头 */
+.site-head{
+  position:sticky;top:var(--bar-h);z-index:50;height:var(--head-h);
+  background:rgba(255,255,255,.94);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--c-line);
+}
+.site-head .wrap{display:flex;align-items:center;gap:20px;height:100%}
+.brand{display:flex;align-items:center;gap:9px;flex:0 0 auto}
+.brand .logo{width:34px;height:34px;flex:0 0 auto}
+.brand .brand-name{font-size:18px;font-weight:800;letter-spacing:.4px;color:var(--c-ink)}
+.brand:hover{text-decoration:none}
+.head-nav{display:flex;gap:4px;flex:1;overflow:auto;scrollbar-width:none}
+.head-nav::-webkit-scrollbar{display:none}
+.head-nav a{
+  padding:6px 11px;border-radius:999px;font-size:14px;color:var(--c-ink-2);white-space:nowrap;
+}
+.head-nav a:hover{background:var(--c-primary-soft);color:var(--c-primary-dark);text-decoration:none}
+.head-nav a.on{background:var(--c-primary);color:#fff}
+.head-tools{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.search-mini{display:flex;align-items:center;background:var(--c-bg);border:1px solid var(--c-line);border-radius:999px;padding:2px 4px 2px 12px}
+.search-mini input{border:0;background:transparent;outline:none;font-size:13.5px;width:132px;color:var(--c-ink)}
+.search-mini input::placeholder{color:#9aa3b5}
+.search-mini button{border:0;background:var(--c-primary);color:#fff;border-radius:999px;padding:5px 12px;font-size:13px}
+.btn-ghost{border:1px solid var(--c-line);background:#fff;color:var(--c-ink-2);border-radius:999px;padding:6px 14px;font-size:13.5px}
+.btn-ghost:hover{border-color:var(--c-primary);color:var(--c-primary)}
+.menu-toggle{display:none;border:1px solid var(--c-line);background:#fff;border-radius:8px;width:38px;height:34px;align-items:center;justify-content:center}
+.menu-toggle span{display:block;width:16px;height:2px;background:var(--c-ink-2);position:relative}
+.menu-toggle span::before,.menu-toggle span::after{content:"";position:absolute;left:0;width:16px;height:2px;background:var(--c-ink-2)}
+.menu-toggle span::before{top:-5px}.menu-toggle span::after{top:5px}
+
+.wrap{width:100%;max-width:1320px;margin:0 auto;padding:0 20px}
+
+/* 首屏 */
+.hero{
+  background:
+    radial-gradient(900px 320px at 85% -10%,rgba(31,79,216,.14),transparent 70%),
+    radial-gradient(600px 260px at 8% 110%,rgba(255,106,31,.10),transparent 70%),
+    #fff;
+  border-bottom:1px solid var(--c-line);
+}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:36px;align-items:center;padding-top:38px;padding-bottom:38px}
+.hero-tag{display:inline-flex;align-items:center;gap:7px;background:var(--c-primary-soft);color:var(--c-primary-dark);font-size:12.5px;font-weight:600;padding:4px 11px;border-radius:999px;margin-bottom:14px}
+.hero-tag i{width:6px;height:6px;border-radius:50%;background:var(--c-green);display:inline-block}
+.hero h1{font-size:40px;letter-spacing:-.5px;line-height:1.2}
+.hero .lead{margin-top:14px;font-size:15.5px;color:var(--c-ink-2);max-width:56ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn-main{background:var(--c-primary);color:#fff;border:0;border-radius:10px;padding:11px 22px;font-size:15px;font-weight:600;box-shadow:0 6px 16px rgba(31,79,216,.24)}
+.btn-main:hover{background:var(--c-primary-dark);text-decoration:none;color:#fff}
+.btn-line{background:#fff;color:var(--c-ink);border:1px solid var(--c-line);border-radius:10px;padding:11px 20px;font-size:15px;font-weight:600;display:inline-block}
+.btn-line:hover{border-color:var(--c-primary);color:var(--c-primary);text-decoration:none}
+.hero-stats{display:flex;gap:26px;margin-top:26px;flex-wrap:wrap}
+.hero-stats div{font-size:12.5px;color:var(--c-ink-3)}
+.hero-stats b{display:block;font-size:22px;color:var(--c-ink);font-weight:800;letter-spacing:-.3px}
+
+/* 首屏视觉 */
+.hero-visual{position:relative;min-height:290px}
+.win{
+  position:absolute;background:#fff;border:1px solid var(--c-line);border-radius:14px;box-shadow:var(--shadow);
+}
+.win-1{inset:0 26px 44px 0;padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px}
+.win-bar{display:flex;align-items:center;gap:6px;padding-bottom:9px;border-bottom:1px solid var(--c-line)}
+.win-bar i{width:9px;height:9px;border-radius:50%;background:#ffd0c0}
+.win-bar i:nth-child(2){background:#ffe6a8}
+.win-bar i:nth-child(3){background:#b9f0d3}
+.win-bar em{margin-left:6px;font-style:normal;font-size:11.5px;color:#9aa3b5;background:var(--c-bg);border-radius:6px;padding:2px 8px}
+.win-row{display:flex;gap:10px;align-items:center}
+.win-ico{width:34px;height:34px;border-radius:9px;flex:0 0 auto;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:800}
+.win-lines{flex:1;min-width:0}
+.win-lines b{display:block;font-size:13px;color:var(--c-ink)}
+.win-lines span{display:block;font-size:11.5px;color:#9aa3b5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{font-size:11px;padding:2px 8px;border-radius:999px;background:var(--c-green-soft);color:var(--c-green);font-weight:600;white-space:nowrap}
+.pill.orange{background:var(--c-accent-soft);color:#d2540d}
+.win-2{right:0;bottom:0;width:212px;padding:12px 14px}
+.win-2 h4{font-size:12px;color:var(--c-ink-3);font-weight:600;letter-spacing:.5px}
+.bar-item{display:flex;align-items:center;gap:8px;margin-top:9px;font-size:12px;color:var(--c-ink-2)}
+.bar-item em{font-style:normal;width:16px;text-align:center;font-weight:800;color:#9aa3b5;font-size:11px}
+.bar-item em.top{color:var(--c-accent)}
+.track{flex:1;height:6px;border-radius:99px;background:var(--c-bg);overflow:hidden}
+.track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#3563e9,#7ba0ff)}
+.bar-item span{font-size:11px;color:#9aa3b5;width:34px;text-align:right}
+
+/* 布局：三栏门户 */
+.layout{
+  display:grid;
+  grid-template-columns:184px minmax(0,1fr) 268px;
+  gap:26px;
+  align-items:start;
+  padding:28px 0 10px;
+}
+.side-left{position:sticky;top:calc(var(--sticky) + 14px)}
+.side-right{position:sticky;top:calc(var(--sticky) + 14px);display:flex;flex-direction:column;gap:16px}
+
+.panel{background:var(--c-panel);border:1px solid var(--c-line);border-radius:var(--radius);box-shadow:var(--shadow-s)}
+.panel-pad{padding:16px 18px}
+.panel-title{font-size:13px;font-weight:700;color:var(--c-ink-3);letter-spacing:.6px;padding:14px 18px 8px}
+.channel-list{padding:6px 8px 12px}
+.channel-list a{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;font-size:14px;color:var(--c-ink-2)}
+.channel-list a:hover{background:var(--c-primary-soft);color:var(--c-primary-dark);text-decoration:none}
+.channel-list a.on{background:var(--c-primary);color:#fff;font-weight:600}
+.channel-list a i{width:6px;height:6px;border-radius:2px;background:currentColor;opacity:.45;flex:0 0 auto}
+.channel-list a.on i{opacity:1;background:#fff}
+
+/* 主内容 */
+.main{min-width:0;display:flex;flex-direction:column;gap:24px}
+section[id]{scroll-margin-top:calc(var(--sticky) + 14px)}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:14px}
+.sec-head h2{font-size:22px;letter-spacing:-.3px}
+.sec-head .sub{font-size:13px;color:var(--c-ink-3);margin-top:4px}
+.sec-head .more{font-size:13px;color:var(--c-primary);white-space:nowrap;flex:0 0 auto}
+
+/* 概览 */
+.overview{background:var(--c-panel);border:1px solid var(--c-line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow-s)}
+.overview p{color:var(--c-ink-2);font-size:14.5px;margin-bottom:12px}
+.overview p:last-child{margin-bottom:0}
+.overview strong{color:var(--c-ink);font-weight:700}
+.ov-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 14px}
+.ov-item{background:var(--c-bg);border-radius:var(--radius-s);padding:11px 13px}
+.ov-item b{display:block;font-size:13.5px;color:var(--c-ink)}
+.ov-item span{font-size:12px;color:var(--c-ink-3)}
+
+/* 卡片网格 */
+.card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:var(--c-panel);border:1px solid var(--c-line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-s);display:flex;flex-direction:column;transition:box-shadow .18s,border-color .18s,transform .18s}
+.card:hover{box-shadow:var(--shadow);border-color:#c9d3e8;transform:translateY(-1px)}
+.card-thumb{position:relative;aspect-ratio:4/3;background:var(--c-bg);overflow:hidden}
+.card-thumb img{width:100%;height:100%;object-fit:cover}
+.card-badge{position:absolute;left:9px;top:9px;background:rgba(21,27,43,.78);color:#fff;font-size:11.5px;padding:2px 9px;border-radius:999px;backdrop-filter:blur(4px)}
+.card-body{padding:13px 15px 15px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card-body h3{font-size:15.5px;letter-spacing:-.2px}
+.card-body .desc{font-size:13px;color:var(--c-ink-3);line-height:1.65;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:11.5px;color:var(--c-primary-dark);background:var(--c-primary-soft);padding:2px 8px;border-radius:5px;white-space:nowrap}
+.tag.gray{background:var(--c-bg);color:var(--c-ink-3)}
+.card-meta{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--c-ink-3);border-top:1px dashed var(--c-line);padding-top:8px}
+.card-meta .score{color:var(--c-accent);font-weight:700}
+
+/* 更新列表 */
+.upd-list{background:var(--c-panel);border:1px solid var(--c-line);border-radius:var(--radius);overflow:hidden}
+.upd-item{display:flex;gap:14px;padding:12px 18px;border-bottom:1px solid #f0f3f9;align-items:flex-start}
+.upd-item:last-child{border-bottom:0}
+.upd-time{flex:0 0 74px;font-size:12px;color:var(--c-ink-3);padding-top:2px;font-variant-numeric:tabular-nums}
+.upd-main{flex:1;min-width:0}
+.upd-main b{font-size:14px;color:var(--c-ink);font-weight:600}
+.upd-main p{font-size:13px;color:var(--c-ink-3);margin-top:2px}
+.upd-tag{font-size:11px;border-radius:5px;padding:1px 7px;margin-left:8px;background:var(--c-green-soft);color:var(--c-green);font-weight:600;white-space:nowrap}
+.upd-tag.b{background:var(--c-accent-soft);color:#c94f0c}
+
+/* 分类 */
+.cat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.cat{background:var(--c-panel);border:1px solid var(--c-line);border-radius:var(--radius-s);padding:12px 13px;text-align:left;display:flex;flex-direction:column;gap:3px;transition:.16s}
+.cat:hover{border-color:var(--c-primary);background:#fbfcff;text-decoration:none}
+.cat b{font-size:14px;color:var(--c-ink)}
+.cat span{font-size:11.5px;color:var(--c-ink-3)}
+.cat.on{border-color:var(--c-primary);background:var(--c-primary-soft)}
+.filter-note{font-size:12.5px;color:var(--c-ink-3);margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.filter-note b{color:var(--c-primary-dark)}
+
+/* 深度解析 */
+.article{background:var(--c-panel);border:1px solid var(--c-line);border-radius:var(--radius);padding:26px 28px;box-shadow:var(--shadow-s)}
+.article h2{font-size:23px;margin-bottom:6px}
+.article .article-lead{font-size:13.5px;color:var(--c-ink-3);border-left:3px solid var(--c-primary);padding-left:12px;margin:14px 0 20px}
+.article h3{font-size:17px;margin:24px 0 9px;padding-left:10px;border-left:4px solid var(--c-primary);line-height:1.3}
+.article p{font-size:14.5px;color:var(--c-ink-2);margin-bottom:11px}
+.article ul{margin:0 0 12px;padding-left:2px}
+.article ul li{position:relative;padding-left:19px;font-size:14.3px;color:var(--c-ink-2);margin-bottom:7px}
+.article ul li::before{content:"";position:absolute;left:4px;top:10px;width:6px;height:6px;border-radius:2px;background:var(--c-primary);opacity:.7}
+.article ul li b{color:var(--c-ink)}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 16px}
+.compare > div{background:var(--c-bg);border-radius:var(--radius-s);padding:13px 15px;border-top:3px solid var(--c-primary)}
+.compare > div:nth-child(2){border-top-color:var(--c-accent)}
+.compare h4{font-size:13.5px;margin-bottom:6px}
+.compare p{font-size:13px;margin:0;color:var(--c-ink-3)}
+
+/* 体验指南 */
+.steps{display:flex;flex-direction:column;gap:0}
+.step{display:grid;grid-template-columns:38px minmax(0,1fr);gap:14px;padding:15px 18px;background:var(--c-panel);border:1px solid var(--c-line);border-bottom:0}
+.step:first-child{border-radius:var(--radius) var(--radius) 0 0}
+.step:last-child{border-bottom:1px solid var(--c-line);border-radius:0 0 var(--radius) var(--radius)}
+.step .num{width:30px;height:30px;border-radius:9px;background:var(--c-primary);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.step h4{font-size:15px;margin-bottom:3px}
+.step p{font-size:13.5px;color:var(--c-ink-3)}
+
+/* FAQ */
+.faq{display:flex;flex-direction:column;gap:8px}
+.faq details{background:var(--c-panel);border:1px solid var(--c-line);border-radius:var(--radius-s);overflow:hidden}
+.faq summary{list-style:none;cursor:pointer;padding:13px 44px 13px 16px;font-size:14.5px;font-weight:600;position:relative;color:var(--c-ink)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:19px;color:var(--c-primary);font-weight:400;line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq details[open] summary{border-bottom:1px solid var(--c-line)}
+.faq .ans{padding:12px 16px 14px;font-size:13.8px;color:var(--c-ink-2)}
+
+/* 评论 */
+.cmt-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cmt{background:var(--c-panel);border:1px solid var(--c-line);border-radius:var(--radius-s);padding:12px 14px}
+.cmt-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.avatar{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:700;flex:0 0 auto}
+.cmt-head b{font-size:13px;color:var(--c-ink)}
+.cmt-head time{font-size:11.5px;color:#9aa3b5;margin-left:auto}
+.cmt p{font-size:13px;color:var(--c-ink-2)}
+.cmt .quote{color:var(--c-primary-dark);font-weight:600}
+
+/* 资讯 */
+.news-list{display:flex;flex-direction:column;gap:10px}
+.news{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;background:var(--c-panel);border:1px solid var(--c-line);border-radius:var(--radius-s);padding:10px}
+.news img{width:120px;height:80px;object-fit:cover;border-radius:6px}
+.news h4{font-size:14.5px;margin-bottom:3px}
+.news p{font-size:12.8px;color:var(--c-ink-3)}
+.news time{font-size:11.5px;color:#9aa3b5;display:block;margin-top:4px}
+
+/* 推荐标签索引 */
+.reco{display:flex;flex-wrap:wrap;gap:8px}
+.reco a{font-size:13px;background:var(--c-panel);border:1px solid var(--c-line);border-radius:999px;padding:6px 14px;color:var(--c-ink-2);transition:.16s}
+.reco a:hover{border-color:var(--c-primary);color:var(--c-primary);text-decoration:none}
+.reco a em{font-style:normal;color:#9aa3b5;font-size:11.5px;margin-left:4px}
+
+/* 榜单 + 时间线 */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rank-list{padding:8px 18px 16px}
+.rank-item{display:flex;gap:11px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed #eef1f7}
+.rank-item:last-child{border-bottom:0}
+.rank-no{width:22px;height:22px;flex:0 0 auto;border-radius:6px;background:var(--c-bg);color:var(--c-ink-3);display:grid;place-items:center;font-size:12px;font-weight:800}
+.rank-no.t1{background:#fff1e6;color:#d2540d}
+.rank-no.t2{background:#eef1f7;color:#5b6людей}
+.rank-no.t3{background:#e8eefc;color:var(--c-primary-dark)}
+.rank-item b{font-size:13.8px;display:block;color:var(--c-ink)}
+.rank-item span{font-size:12px;color:var(--c-ink-3)}
+.rank-item .v{margin-left:auto;font-size:11.5px;color:#9aa3b5;white-space:nowrap;padding-top:2px}
+
+.timeline{padding:14px 18px 18px;position:relative}
+.timeline::before{content:"";position:absolute;left:26px;top:20px;bottom:22px;width:2px;background:var(--c-line)}
+.tl-item{position:relative;padding:0 0 14px 26px}
+.tl-item::before{content:"";position:absolute;left:-1px;top:6px;width:8px;height:8px;border-radius:50%;background:#fff;border:2px solid var(--c-primary)}
+.tl-item:last-child::before{border-color:var(--c-accent)}
+.tl-item time{font-size:11.5px;color:#9aa3b5;display:block}
+.tl-item b{font-size:13.5px;color:var(--c-ink)}
+.tl-item p{font-size:12.5px;color:var(--c-ink-3)}
+
+/* 侧栏组件 */
+.hot-list{padding:6px 16px 14px}
+.hot-item{display:flex;gap:9px;padding:8px 0;border-bottom:1px dashed #eef1f7;align-items:flex-start}
+.hot-item:last-child{border-bottom:0}
+.hot-item em{font-style:normal;font-size:11.5px;font-weight:800;color:#9aa3b5;width:18px;flex:0 0 auto;padding-top:1px}
+.hot-item:nth-child(-n+3) em{color:var(--c-accent)}
+.hot-item b{font-size:13.2px;font-weight:600;color:var(--c-ink);display:block;line-height:1.5}
+.hot-item span{font-size:11.5px;color:#9aa3b5}
+
+.side-note{background:var(--c-primary-soft);border:1px solid #cfdcfb;border-radius:var(--radius);padding:15px 16px}
+.side-note h4{font-size:14px;margin-bottom:6px;color:var(--c-primary-dark)}
+.side-note p{font-size:12.8px;color:#3c4a6b;line-height:1.65}
+.side-note .kv{display:flex;gap:8px;font-size:12.5px;color:#3c4a6b;margin-top:6px}
+.side-note .kv b{color:var(--c-primary-dark);min-width:52px;flex:0 0 auto}
+
+.search-result-info{font-size:12.5px;color:var(--c-ink-3);margin-bottom:10px}
+
+/* 页尾 */
+.site-foot{background:#101728;color:#b9c2d6;margin-top:34px;font-size:13.5px}
+.site-foot .wrap{padding-top:36px;padding-bottom:26px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:26px}
+.foot-brand .logo-row{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.foot-brand .brand-name{color:#fff;font-size:17px;font-weight:800}
+.foot-brand p{font-size:13px;color:#8d99b1;max-width:34ch;line-height:1.7}
+.foot-col h5{color:#fff;font-size:13.5px;margin-bottom:10px;font-weight:700}
+.foot-col a{display:block;color:#9aa5bd;font-size:13px;padding:3px 0}
+.foot-col a:hover{color:#fff;text-decoration:none}
+.foot-bottom{border-top:1px solid #222c42;margin-top:26px;padding-top:16px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12.3px;color:#7b869e}
+.foot-bottom span{max-width:70ch}
+
+@media(max-width:1024px){
+  .layout{grid-template-columns:minmax(0,1fr) 260px}
+  .side-left{display:none}
+  .hero .wrap{grid-template-columns:1fr;gap:26px}
+  .hero h1{font-size:33px}
+  .hero-visual{min-height:250px;max-width:520px}
+  .head-nav{display:none}
+  .head-nav.open{display:flex;position:absolute;top:var(--head-h);left:0;right:0;background:#fff;border-bottom:1px solid var(--c-line);padding:10px 16px;flex-wrap:wrap;box-shadow:var(--shadow)}
+  .menu-toggle{display:flex}
+  .ov-grid{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:740px){
+  .layout{grid-template-columns:1fr;gap:20px}
+  .side-right{position:static}
+  .card-grid,.cmt-list,.two-col,.compare{grid-template-columns:1fr}
+  .cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero h1{font-size:27px}
+  .hero .wrap{padding-top:26px;padding-bottom:28px}
+  .search-mini{display:none}
+  .overview,.article{padding:18px 16px}
+  .news{grid-template-columns:92px minmax(0,1fr)}
+  .news img{width:92px;height:66px}
+  .upd-time{flex-basis:60px;font-size:11.5px}
+  .foot-grid{grid-template-columns:1fr}
+  .wrap{padding:0 14px}
+  .sec-head h2{font-size:19px}
+  .topbar .bar-text{font-size:12px}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<!-- 吸顶公告条 -->
+<div class="topbar">
+  <div class="wrap">
+    <span class="dot" aria-hidden="true"></span>
+    <span class="bar-text"><b>11 月 25 日更新：</b>新增 9 款开源工具条目，含 2 款国产替代软件与 1 份 Win11 装机清单</span>
+    <a href="#updates">查看更新</a>
+  </div>
+</div>
+
+<!-- 吸顶页头 -->
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="免费软件之家首页">
+      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="2" y="4" width="36" height="32" rx="8" fill="#1f4fd8"/>
+        <path d="M12 15.5h11.5a4.5 4.5 0 0 1 0 9H17" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        <path d="M15 21l-3.6 3.6L15 28.2" stroke="#ffb98f" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="27.5" cy="14" r="2.4" fill="#7dffb9"/>
+      </svg>
+      <span class="brand-name">免费软件之家</span>
+    </a>
+    <nav class="head-nav" id="headNav" aria-label="频道导航">
+      <a href="#overview">概览</a>
+      <a href="#picks" class="on">精选推荐</a>
+      <a href="#categories">分类</a>
+      <a href="#updates">更新</a>
+      <a href="#deep">深度解析</a>
+      <a href="#guide">体验指南</a>
+      <a href="#faq">问答</a>
+      <a href="#community">社区</a>
+      <a href="#news">资讯</a>
+      <a href="#rank">榜单</a>
+    </nav>
+    <div class="head-tools">
+      <div class="search-mini">
+        <input id="searchInput" type="search" placeholder="搜软件名或类型" aria-label="在页面内查找软件条目">
+        <button id="searchBtn" type="button">查找</button>
+      </div>
+      <a class="btn-ghost" href="#updates">本周更新</a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="headNav" aria-label="展开频道菜单"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- 首屏 -->
+<div class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="hero-tag"><i aria-hidden="true"></i>开源 · 绿色 · 正版免费替代</span>
+      <h1>免费软件之家</h1>
+      <p class="lead">按使用场景整理电脑与手机上真正可用的免费软件：开源工具、官方免费版、绿色免安装包与正版替代方案，每条都标注授权方式、系统版本和安装时的注意事项，装系统或换电脑时可以直接照着清单走。</p>
+      <div class="hero-actions">
+        <a class="btn-main" href="#picks">浏览精选条目</a>
+        <a class="btn-line" href="#guide">按场景选软件</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>1,286</b>在库软件条目</div>
+        <div><b>24</b>本期新增条目</div>
+        <div><b>9</b>类使用场景</div>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="win win-1">
+        <div class="win-bar"><i></i><i></i><i></i><em>软件清单 · 新装机必备</em></div>
+        <div class="win-row">
+          <span class="win-ico" style="background:#1f4fd8">7Z</span>
+          <span class="win-lines"><b>7-Zip 压缩工具</b><span>开源 · 支持 7z/RAR 解压 · 无广告</span></span>
+          <span class="pill">开源</span>
+        </div>
+        <div class="win-row">
+          <span class="win-ico" style="background:#0e9f6e">LB</span>
+          <span class="win-lines"><b>LibreOffice 办公套件</b><span>可替代 Office · 兼容 docx/xlsx</span></span>
+          <span class="pill">免费</span>
+        </div>
+        <div class="win-row">
+          <span class="win-ico" style="background:#ff6a1f">MP</span>
+          <span class="win-lines"><b>MPC-HC 播放器</b><span>轻量本地播放 · 支持字幕挂载</span></span>
+          <span class="pill orange">绿色版</span>
+        </div>
+        <div class="win-row">
+          <span class="win-ico" style="background:#5b6bf0">SN</span>
+          <span class="win-lines"><b>Snipaste 截图贴图</b><span>截图取色 · 贴图对照 · 免安装</span></span>
+          <span class="pill">免费</span>
+        </div>
+      </div>
+      <div class="win win-2">
+        <h4>本月下载热度</h4>
+        <div class="bar-item"><em class="top">1</em><div class="track"><i style="width:92%"></i></div><span>92</span></div>
+        <div class="bar-item"><em class="top">2</em><div class="track"><i style="width:84%"></i></div><span>84</span></div>
+        <div class="bar-item"><em class="top">3</em><div class="track"><i style="width:77%"></i></div><span>77</span></div>
+        <div class="bar-item"><em>4</em><div class="track"><i style="width:63%"></i></div><span>63</span></div>
+        <div class="bar-item"><em>5</em><div class="track"><i style="width:55%"></i></div><span>55</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="layout">
+
+    <!-- 左栏频道 -->
+    <aside class="side-left" aria-label="频道索引">
+      <div class="panel">
+        <div class="panel-title">频道索引</div>
+        <nav class="channel-list">
+          <a href="#overview"><i aria-hidden="true"></i>领域概览</a>
+          <a href="#picks" class="on"><i aria-hidden="true"></i>精选推荐</a>
+          <a href="#updates"><i aria-hidden="true"></i>最新更新</a>
+          <a href="#categories"><i aria-hidden="true"></i>分类入口</a>
+          <a href="#deep"><i aria-hidden="true"></i>深度解析</a>
+          <a href="#guide"><i aria-hidden="true"></i>体验指南</a>
+          <a href="#faq"><i aria-hidden="true"></i>常见问答</a>
+          <a href="#community"><i aria-hidden="true"></i>用户评论</a>
+          <a href="#news"><i aria-hidden="true"></i>相关资讯</a>
+          <a href="#reco"><i aria-hidden="true"></i>延伸推荐</a>
+          <a href="#rank"><i aria-hidden="true"></i>热门榜单</a>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- 主内容 -->
+    <main class="main">
+
+      <!-- 1 领域概览 -->
+      <section id="overview" class="overview" aria-labelledby="ovTitle">
+        <h2 id="ovTitle" style="font-size:22px;margin-bottom:12px">免费软件之家涵盖的软件方向</h2>
+        <p>免费软件之家关注的是“能长期免费用、装完不闹心”的那一类软件。它们大致分成三个来源：<strong>开源项目</strong>（源码公开、由社区维护，如 7-Zip、VLC、GIMP）、<strong>官方免费版</strong>（厂商提供的功能受限但不收费的版本，如 WPS 免费版、钉钉个人版）、以及<strong>正版免费替代</strong>（用免费工具替代收费软件完成同样的活，如用 LibreOffice 处理文档、用 DaVinci Resolve 免费版剪片）。三类软件的授权风险、更新节奏和适用人群完全不同。</p>
+        <p>当前值得留意的具体方向包括：国产办公套件在 docx 兼容性上的进步、开源截图与录屏工具在远程协作场景的普及、轻量本地播放器对小众字幕格式的支持，以及系统重装后“一装就全套”的绿色软件合集。这些方向的共同点是——用户搜索的是具体软件名和具体用途，而不是笼统的“好用的软件”。</p>
+        <div class="ov-grid">
+          <div class="ov-item"><b>系统工具</b><span>压缩、解压、磁盘、驱动</span></div>
+          <div class="ov-item"><b>办公效率</b><span>文档、表格、笔记、PDF</span></div>
+          <div class="ov-item"><b>影音图像</b><span>播放器、剪辑、看图、录屏</span></div>
+        </div>
+        <p>选软件时最容易踩的坑不是“找不到免费版”，而是装到了捆绑安装包。因此每一条目都会写清楚：官方下载渠道形态（安装版 / 便携版 / 微软商店版）、是否含捆绑推广、卸载是否残留、以及大版本更新后有没有行为变化。</p>
+      </section>
+
+      <!-- 2 精选推荐 -->
+      <section id="picks" aria-labelledby="picksTitle">
+        <div class="sec-head">
+          <div>
+            <h2 id="picksTitle">精选免费软件条目</h2>
+            <p class="sub">按“装完即用、无捆绑、可持续更新”三条筛选，本期 8 条</p>
+          </div>
+          <a class="more" href="#categories">按分类查看 →</a>
+        </div>
+        <div class="card-grid" id="pickGrid">
+
+          <article class="card" data-tags="系统工具 压缩 开源">
+            <div class="card-thumb">
+              <img src="https://picsum.photos/seed/mianfei-7zip21/400/300" width="400" height="300" loading="lazy" alt="7-Zip 压缩工具界面示意">
+              <span class="card-badge">开源免费</span>
+            </div>
+            <div class="card-body">
+              <h3>7-Zip 压缩解压</h3>
+              <div class="tags"><span class="tag">系统工具</span><span class="tag gray">压缩</span><span class="tag gray">无广告</span></div>
+              <p class="desc">支持 7z、ZIP、RAR 解压与高压缩比打包，安装包不到 2MB，不弹窗不推广告。适合经常收发大附件、需要给文件加密码的办公场景。</p>
+              <div class="card-meta"><span>Windows / Linux</span><span class="score">4.8 分</span></div>
+            </div>
+          </article>
+
+          <article class="card" data-tags="办公效率 文档 免费替代">
+            <div class="card-thumb">
+              <img src="https://picsum.photos/seed/mianfei-libre07/400/300" width="400" height="300" loading="lazy" alt="LibreOffice 办公套件文档编辑界面">
+              <span class="card-badge">正版免费</span>
+            </div>
+            <div class="card-body">
+              <h3>LibreOffice 办公套件</h3>
+              <div class="tags"><span class="tag">办公效率</span><span class="tag gray">文档</span><span class="tag gray">兼容 docx</span></div>
+              <p class="desc">Writer、Calc、Impress 三件套覆盖日常写作与表格处理，导出 docx、xlsx、pptx 时格式基本稳定。适合不常做复杂排版的个人用户。</p>
+              <div class="card-meta"><span>Windows / macOS</span><span class="score">4.5 分</span></div>
+            </div>
+          </article>
+
+          <article class="card" data-tags="影音图像 播放器 开源">
+            <div class="card-thumb">
+              <img src="https://picsum.photos/seed/mianfei-vlc13/400/300" width="400" height="300" loading="lazy" alt="VLC 播放器本地视频播放画面">
+              <span class="card-badge">开源免费</span>
+            </div>
+            <div class="card-body">
+              <h3>VLC 媒体播放器</h3>
+              <div class="tags"><span class="tag">影音图像</span><span class="tag gray">播放器</span><span class="tag gray">全格式</span></div>
+              <p class="desc">几乎不用装解码器就能打开 MKV、FLV、TS 等格式，支持外挂字幕与网络串流。播放卡顿时可切换硬件解码，老笔记本也能流畅。</p>
+              <div class="card-meta"><span>全平台</span><span class="score">4.7 分</span></div>
+            </div>
+          </article>
+
+          <article class="card" data-tags="系统工具 截图 绿色版">
+            <div class="card-thumb">
+              <img src="https://picsum.photos/seed/mianfei-snip08/400/300" width="400" height="300" loading="lazy" alt="Snipaste 截图与贴图功能演示">
+              <span class="card-badge">免费可用</span>
+            </div>
+            <div class="card-body">
+              <h3>Snipaste 截图贴图</h3>
+              <div class="tags"><span class="tag">系统工具</span><span class="tag gray">截图</span><span class="tag gray">免安装</span></div>
+              <p class="desc">截图后直接把图钉在屏幕上对照抄写，支持取色与标注。写文档、做设计对照时比来回切窗口省事，便携版解压即用。</p>
+              <div class="card-meta"><span>Windows / macOS</span><span class="score">4.6 分</span></div>
+            </div>
+          </article>
+
+          <article class="card" data-tags="办公效率 PDF 免费替代">
+            <div class="card-thumb">
+              <img src="https://picsum.photos/seed/mianfei-sumtra40/400/300" width="400" height="300" loading="lazy" alt="SumatraPDF 阅读器打开多页文档">
+              <span class="card-badge">开源免费</span>
+            </div>
+            <div class="card-body">
+              <h3>SumatraPDF 阅读器</h3>
+              <div class="tags"><span class="tag">办公效率</span><span class="tag gray">PDF</span><span class="tag gray">轻量</span></div>
+              <p class="desc">单个 exe 文件不到 10MB，秒开大体积 PDF 与电子书，支持 PDF、EPUB、MOBI、CBZ。适合只看不批注的读者，比大型阅读器启动快得多。</p>
+              <div class="card-meta"><span>Windows</span><span class="score">4.4 分</span></div>
+            </div>
+          </article>
+
+          <article class="card" data-tags="影音图像 剪辑 免费替代">
+            <div class="card-thumb">
+              <img src="https://picsum.photos/seed/mianfei-davinci55/400/300" width="400" height="300" loading="lazy" alt="DaVinci Resolve 剪辑时间线界面">
+              <span class="card-badge">免费版可用</span>
+            </div>
+            <div class="card-body">
+              <h3>DaVinci Resolve 免费版</h3>
+              <div class="tags"><span class="tag">影音图像</span><span class="tag gray">剪辑</span><span class="tag gray">调色</span></div>
+              <p class="desc">免费版已包含剪辑、调色、音频与特效四个页面，导出支持 4K 但部分降噪与协作功能受限。适合想认真学调色、预算有限的个人创作者。</p>
+              <div class="card-meta"><span>Windows / macOS</span><span class="score">4.6 分</span></div>
+            </div>
+          </article>
+
+          <article class="card" data-tags="系统工具 卸载 清理">
+            <div class="card-thumb">
+              <img src="https://picsum.photos/seed/mianfei-geek33/400/300" width="400" height="300" loading="lazy" alt="Geek Uninstaller 软件卸载列表">
+              <span class="card-badge">免费可用</span>
+            </div>
+            <div class="card-body">
+              <h3>Geek Uninstaller 卸载工具</h3>
+              <div class="tags"><span class="tag">系统工具</span><span class="tag gray">卸载</span><span class="tag gray">清残留</span></div>
+              <p class="desc">卸载后自动扫描注册表与安装目录残留，比系统自带卸载更彻底。换电脑前清理测试软件时，能避免残留项影响新装软件识别。</p>
+              <div class="card-meta"><span>Windows</span><span class="score">4.5 分</span></div>
+            </div>
+          </article>
+
+          <article class="card" data-tags="办公效率 笔记 开源">
+            <div class="card-thumb">
+              <img src="https://picsum.photos/seed/mianfei-joplin71/400/300" width="400" height="300" loading="lazy" alt="Joplin 笔记软件多笔记本侧栏">
+              <span class="card-badge">开源免费</span>
+            </div>
+            <div class="card-body">
+              <h3>Joplin 笔记工具</h3>
+              <div class="tags"><span class="tag">办公效率</span><span class="tag gray">笔记</span><span class="tag gray">Markdown</span></div>
+              <p class="desc">Markdown 编辑、端到端加密同步，可对接自己的网盘或 WebDAV 存数据。适合不想把笔记锁在某个云服务里、又需要多设备同步的人。</p>
+              <div class="card-meta"><span>全平台</span><span class="score">4.3 分</span></div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- 3 最新更新 -->
+      <section id="updates" aria-labelledby="updTitle">
+        <div class="sec-head">
+          <div>
+            <h2 id="updTitle">最新更新与动态</h2>
+            <p class="sub">11 月 25 日前后新增条目、版本变更与安装提醒</p>
+          </div>
+          <a class="more" href="#rank">看本月榜单 →</a>
+        </div>
+        <div class="upd-list">
+          <div class="upd-item"><span class="upd-time">今天 09:30</span><div class="upd-main"><b>7-Zip 24.09 入库<span class="upd-tag">新版本</span></b><p>修复了 7z 分卷压缩在超大文件上的校验错误，安装包体积基本不变。</p></div></div>
+          <div class="upd-item"><span class="upd-time">今天 08:15</span><div class="upd-main"><b>WPS Office 免费版新增 PDF 转换次数说明<span class="upd-tag b">规则变更</span></b><p>免费账户每月 PDF 转 Word 次数调整为 5 次，条目页已补充替代方案。</p></div></div>
+          <div class="upd-item"><span class="upd-time">昨天 21:10</span><div class="upd-main"><b>Shotcut 24.10 剪辑软件更新<span class="upd-tag">新版本</span></b><p>新增 AV1 硬件编码支持，导出 1080P 视频的等待时间明显缩短。</p></div></div>
+          <div class="upd-item"><span class="upd-time">昨天 16:40</span><div class="upd-main"><b>Windows 11 装机清单第 6 版发布<span class="upd-tag b">清单更新</span></b><p>补充了驱动备份工具与系统精简注意事项，共 18 款软件。</p></div></div>
+          <div class="upd-item"><span class="upd-time">11 月 23 日</span><div class="upd-main"><b>Everything 1.5 正式版入库<span class="upd-tag">新版本</span></b><p>支持 NTFS 索引快速重建，搜索移动硬盘时不再需要长时间等待。</p></div></div>
+          <div class="upd-item"><span class="upd-time">11 月 22 日</span><div class="upd-main"><b>GIMP 3.0 候选版本体验记录<span class="upd-tag">体验</span></b><p>界面改用 GTK3，非破坏性编辑初步可用，插件兼容性仍在调整。</p></div></div>
+          <div class="upd-item"><span class="upd-time">11 月 20 日</span><div class="upd-main"><b>FreeFileSync 12.9 同步工具更新<span class="upd-tag">新版本</span></b><p>修复了中文路径下批量对比偶发卡住的问题，绿色版同步更新。</p></div></div>
+          <div class="upd-item"><span class="upd-time">11 月 18 日</span><div class="upd-main"><b>KeePassXC 2.7.9 密码管理器入库<span class="upd-tag">新条目</span></b><p>新增浏览器扩展的自动填充白名单设置，本地数据库加密方式不变。</p></div></div>
+          <div class="upd-item"><span class="upd-time">11 月 15 日</span><div class="upd-main"><b>Obsidian 个人免费政策说明<span class="upd-tag b">授权说明</span></b><p>个人非商用免费，公司环境使用需购买授权，条目页已注明。</p></div></div>
+          <div class="upd-item"><span class="upd-time">11 月 12 日</span><div class="upd-main"><b>PotPlayer 新版移除捆绑组件<span class="upd-tag">安装提醒</span></b><p>安装界面不再默认勾选额外组件，老版本安装包仍建议自定义安装。</p></div></div>
+        </div>
+      </section>
+
+      <!-- 4 分类入口 -->
+      <section id="categories" aria-labelledby="catTitle">
+        <div class="sec-head">
+          <div>
+            <h2 id="catTitle">按类型找软件</h2>
+            <p class="sub">点击分类可筛选上方精选条目</p>
+          </div>
+          <a class="more" href="#reco">看延伸方向 →</a>
+        </div>
+        <div class="cat-grid" id="catGrid">
+          <button class="cat on" type="button" data-cat="all"><b>全部条目</b><span>8 条精选</span></button>
+          <button class="cat" type="button" data-cat="系统工具"><b>系统工具</b><span>压缩 · 截图 · 卸载</span></button>
+          <button class="cat" type="button" data-cat="办公效率"><b>办公效率</b><span>文档 · PDF · 笔记</span></button>
+          <button class="cat" type="button" data-cat="影音图像"><b>影音图像</b><span>播放器 · 剪辑</span></button>
+          <button class="cat" type="button" data-cat="开源"><b>开源项目</b><span>源码公开可审查</span></button>
+          <button class="cat" type="button" data-cat="免费替代"><b>免费替代</b><span>替代收费软件</span></button>
+          <button class="cat" type="button" data-cat="绿色版"><b>绿色免安装</b><span>解压即用</span></button>
+          <button class="cat" type="button" data-cat="播放器"><b>播放器</b><span>本地影音播放</span></button>
+        </div>
+        <p class="filter-note" id="filterNote" aria-live="polite">当前显示 <b>全部 8 条</b> 精选条目</p>
+      </section>
+
+      <!-- 5 深度解析 -->
+      <section id="deep" class="article" aria-labelledby="deepTitle">
+        <h2 id="deepTitle">免费软件的三种来源，差别比想象中大</h2>
+        <p class="article-lead">同样是“不花钱”，开源项目、官方免费版和免费替代品在授权、更新和长期可用性上走的是三条不同的路。</p>
+
+        <p>搜索免费软件时，很多人只关心“能不能下、要不要钱”，但真正决定一款软件能否长期留在电脑里的，是它的<strong>维护主体</strong>和<strong>商业模式</strong>。把这三类来源分清楚，基本能避开八成后期麻烦。</p>
+
+        <h3>开源项目：更新靠社区，稳定性看活跃度</h3>
+        <p>开源软件的代码公开，理论上任何人都能审查它有没有偷偷上传数据。这类项目通常没有广告，但也没有客服，遇到问题只能查文档或提 issue。判断一个开源项目值不值得装，主要看两点：最近一次提交时间是否在半年内、issue 区是否有维护者回复。</p>
+        <ul>
+          <li><b>7-Zip、VLC、GIMP</b>：维护超过十五年，版本节奏稳定，适合长期使用。</li>
+          <li><b>Joplin、KeePassXC</b>：数据存在本地或自选网盘，隐私控制在自己手里。</li>
+          <li>风险点：部分小众开源项目停更后仍被转载站挂着，下载前先看官网版本号。</li>
+        </ul>
+
+        <h3>官方免费版：功能打折，规则会变</h3>
+        <p>厂商提供的免费版通常限制在导出、协作、云空间等环节。这类软件安装最省心、界面最完整，但免费额度和条款可能随版本调整，需要留意更新公告。</p>
+        <div class="compare">
+          <div>
+            <h4>常见限制维度</h4>
+            <p>导出格式与次数、云存储容量、协作人数、去水印、批量处理。选之前先确认自己最常用的那个功能是否在免费范围内。</p>
+          </div>
+          <div>
+            <h4>容易忽略的变化</h4>
+            <p>免费额度下调、功能移入会员、安装包默认勾选附加组件。大版本更新后建议重新看一遍安装界面。</p>
+          </div>
+        </div>
+
+        <h3>免费替代：先确认替代的是“功能”还是“格式”</h3>
+        <p>用 LibreOffice 替代 Office，替代的是文档编辑功能；用 SumatraPDF 替代大型 PDF 阅读器，替代的是阅读体验。但如果是需要与同事互传带复杂公式的表格，格式兼容性就会成为关键。替代方案能不能用，取决于你的协作对象是否也在用同一套工具。</p>
+        <ul>
+          <li><b>文档类</b>：轻度写作、个人存档可放心替代；复杂排版、批注协作建议保留原格式导出检查。</li>
+          <li><b>影音类</b>：播放器替代几乎无成本，剪辑软件替代要考虑工程文件互通与插件生态。</li>
+          <li><b>系统类</b>：截图、卸载、压缩这类小工具替代成本最低，装错换掉也不影响数据。</li>
+        </ul>
+
+        <h3>安装环节：决定体验的关键十分钟</h3>
+        <p>同一款软件，从官网下载和从下载站下载，装出来的结果可能完全不同。判断安装包是否干净，可以看三个地方：安装界面的“自定义安装”是否可点、有没有默认勾选的附加项、安装完成后浏览器主页与快捷方式是否被改动。</p>
+        <p>便携版（绿色版）适合放在 U 盘或临时机器上使用，但要注意部分软件便携版无法自动关联文件类型，也无法写入系统级右键菜单。需要长期日常使用的工具，仍建议安装版。</p>
+
+        <h3>长期维护：建立自己的软件清单</h3>
+        <p>换电脑、重装系统时最费时间的不是装软件，而是想起“上次那个工具叫什么”。建议保留一份自己的清单，记录软件名、版本、下载来源和授权方式。免费软件之家每期更新的装机清单，也是按这个思路组织的：先按场景分组，再标注是否必须、是否有替代。</p>
+      </section>
+
+      <!-- 6 体验指南 -->
+      <section id="guide" aria-labelledby="guideTitle">
+        <div class="sec-head">
+          <div>
+            <h2 id="guideTitle">按场景选软件的先后顺序</h2>
+            <p class="sub">从新装机到日常补工具，四步走完</p>
+          </div>
+        </div>
+        <div class="steps">
+          <div class="step"><span class="num">1</span><div><h4>先装“没有它系统不好用”的基础件</h4><p>压缩工具（7-Zip）、播放器（VLC 或 MPC-HC）、输入法与浏览器。这几类一旦缺失，后续下载和打开文件都会卡住。</p></div></div>
+          <div class="step"><span class="num">2</span><div><h4>再补与工作直接相关的一类</h4><p>写文档为主就装 LibreOffice 或 WPS 免费版；做设计就装 GIMP 与看图工具；经常处理 PDF 就装 SumatraPDF 并确认是否需要合并拆分功能。</p></div></div>
+          <div class="step"><span class="num">3</span><div><h4>然后才是效率增强类</h4><p>截图贴图（Snipaste）、文件搜索（Everything）、密码管理（KeePassXC）。这类工具不装也能用，但装上后每天能省下不少重复操作。</p></div></div>
+          <div class="step"><span class="num">4</span><div><h4>最后做一次清理与备份</h4><p>用 Geek Uninstaller 卸掉试用后不合适的软件，用 FreeFileSync 把清单和配置文件同步到移动硬盘，下次重装直接照单恢复。</p></div></div>
+        </div>
+      </section>
+
+      <!-- 7 FAQ -->
+      <section id="faq" aria-labelledby="faqTitle">
+        <div class="sec-head">
+          <div>
+            <h2 id="faqTitle">关于免费软件的常见问题</h2>
+            <p class="sub">6 个高频搜索问句</p>
+          </div>
+        </div>
+        <div class="faq">
+          <details open>
+            <summary>开源软件和免费软件是一回事吗？</summary>
+            <div class="ans">不完全相同。开源指源代码公开、允许他人查看和修改，绝大多数开源软件免费，但也有开源项目的商业版本收费；反过来，免费软件不一定开源，比如很多官方免费版只提供编译好的安装包。判断时看两点：是否收费、是否公开源码。</div>
+          </details>
+          <details>
+            <summary>免费软件之家的条目多久更新一次？</summary>
+            <div class="ans">常规条目随软件版本更新同步调整，通常在大版本发布后 1—3 天内补充说明；装机清单按季度整理一次，遇到系统大版本更新会临时加更。11 月 25 日这期新增了 9 款开源工具条目。</div>
+          </details>
+          <details>
+            <summary>绿色版软件和安装版有什么区别，该选哪个？</summary>
+            <div class="ans">绿色版解压即用、不写注册表，适合 U 盘携带或临时使用；安装版能关联文件类型、写入右键菜单、跟随系统更新。日常长期使用的工具建议安装版，偶尔用一次的选绿色版更省事。</div>
+          </details>
+          <details>
+            <summary>LibreOffice 能完全替代 Office 吗？</summary>
+            <div class="ans">个人写作、简单表格和演示基本够用，导出 docx 后格式大多稳定。但涉及复杂公式、宏、多人批注协作时可能出现排版偏移，建议导出后在同事实的 Office 环境里再检查一遍。</div>
+          </details>
+          <details>
+            <summary>第一次装免费软件，从哪几个开始比较稳妥？</summary>
+            <div class="ans">先装 7-Zip、VLC 和一款浏览器，这三样覆盖解压、播放和上网；再按工作内容补办公或图像工具。每装一个都从官网下载，装完检查一下浏览器主页和默认程序有没有被改动。</div>
+          </details>
+          <details>
+            <summary>下载站提供的“高速下载器”能用吗？</summary>
+            <div class="ans">不建议。这类下载器经常在安装过程中附带其他软件或修改浏览器设置。优先选择软件官网的直链，或微软商店、GitHub Releases 页面提供的安装包，文件名和版本号能与官网对得上再安装。</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 8 用户评论 -->
+      <section id="community" aria-labelledby="cmtTitle">
+        <div class="sec-head">
+          <div>
+            <h2 id="cmtTitle">用户评论</h2>
+            <p class="sub">来自条目页的真实使用反馈，共 14 条</p>
+          </div>
+        </div>
+        <div class="cmt-list">
+          <div class="cmt"><div class="cmt-head"><span class="avatar" style="background:#1f4fd8">林</span><b>林间小路</b><time>今天 10:02</time></div><p>7-Zip 用了六年，唯一遗憾是界面太朴素，但压缩率确实比系统自带的高一截。</p></div>
+          <div class="cmt"><div class="cmt-head"><span class="avatar" style="background:#0e9f6e">陈</span><b>陈默</b><time>今天 09:41</time></div><p>LibreOffice 打开同事的 xlsx 公式没问题，就是图表样式会变，导出前得核对一下。</p></div>
+          <div class="cmt"><div class="cmt-head"><span class="avatar" style="background:#ff6a1f">阿</span><b>阿哲的硬盘</b><time>昨天 22:15</time></div><p>VLC 播 TS 格式稳，但 4K 片源在老机器上还是卡，换硬件解码后好很多。</p></div>
+          <div class="cmt"><div class="cmt-head"><span class="avatar" style="background:#5b6bf0">苏</span><b>苏打水</b><time>昨天 20:33</time></div><p>Snipaste 贴图功能写材料时太好用了，一边看需求一边改，不用来回切窗口。</p></div>
+          <div class="cmt"><div class="cmt-head"><span class="avatar" style="background:#a855f7">周</span><b>周末装机</b><time>昨天 18:07</time></div><p>按装机清单走的，18 款装完没遇到捆绑，比上次自己瞎找省了两个小时。</p></div>
+          <div class="cmt"><div class="cmt-head"><span class="avatar" style="background:#0ea5e9">秦</span><b>秦岭以北</b><time>11 月 24 日</time></div><p>SumatraPDF 开 300 页的文档基本秒开，就是批注功能弱，需要标注还得换工具。</p></div>
+          <div class="cmt"><div class="cmt-head"><span class="avatar" style="background:#e11d48">何</span><b>何处是归途</b><time>11 月 24 日</time></div><p>DaVinci 免费版调色真没得说，就是电脑配置要求高，8G 内存的机器跑起来吃力。</p></div>
+          <div class="cmt"><div class="cmt-head"><span class="avatar" style="background:#14b8a6">吴</span><b>吴工</b><time>11 月 23 日</time></div><p>Geek Uninstaller 清残留很彻底，但卸载前最好确认一下共享组件，别误删了别家软件的运行库。</p></div>
+          <div class="cmt"><div class="cmt-head"><span class="avatar" style="background:#f59e0b">小</span><b>小满</b><time>11 月 22 日</time></div><p>Joplin 同步用 WebDAV 配了半天，文档写得清楚，配好之后多设备同步很稳。</p></div>
+          <div class="cmt"><div class="cmt-head"><span class="avatar" style="background:#6366f1">李</span><b>李树下</b><time>11 月 21 日</time></div><p>WPS 免费版 PDF 转 Word 次数变少了，现在一个月不太够用，考虑换回 LibreOffice。</p></div>
+          <div class="cmt"><div class="cmt-head"><span class="avatar" style="background:#0891b2">老</span><b>老猫的窝</b><time>11 月 20 日</time></div><p>Everything 搜文件是真的快，但第一次建索引要等几分钟，别以为卡死了。</p></div>
+          <div class="cmt"><div class="cmt-head"><span class="avatar" style="background:#db2777">王</span><b>王不留行</b><time>11 月 19 日</time></div><p>KeePassXC 上手比商业密码管理器麻烦，但数据在自己手里这点值得。</p></div>
+          <div class="cmt"><div class="cmt-head"><span class="avatar" style="background:#7c3aed">赵</span><b>赵小满</b><time>11 月 18 日</time></div><p>FreeFileSync 同步移动硬盘很稳，就是规则设置要仔细看，不然容易把新文件覆盖掉。</p></div>
+          <div class="cmt"><div class="cmt-head"><span class="avatar" style="background:#059669">钱</span><b>钱塘潮</b><time>11 月 16 日</time></div><p>Shotcut 免费够用了，导出速度比想象中快，缺点是滤镜比商业软件少一些。</p></div>
+        </div>
+      </section>
+
+      <!-- 9 相关资讯 -->
+      <section id="news" aria-labelledby="newsTitle">
+        <div class="sec-head">
+          <div>
+            <h2 id="newsTitle">相关资讯</h2>
+            <p class="sub">11 月免费软件领域的具体动态</p>
+          </div>
+        </div>
+        <div class="news-list">
+          <article class="news">
+            <img src="https://picsum.photos/seed/mianfei-news-gimp/600/400" width="600" height="400" loading="lazy" alt="GIMP 3.0 候选版本界面截图">
+            <div><h4>GIMP 3.0 候选版本开放测试，插件兼容性成焦点</h4><p>新版本改用 GTK3 界面并引入非破坏性编辑，社区讨论集中在老插件迁移。</p><time>2026-11-22</time></div>
+          </article>
+          <article class="news">
+            <img src="https://picsum.photos/seed/mianfei-news-wps/600/400" width="600" height="400" loading="lazy" alt="WPS Office 免费版功能说明页">
+            <div><h4>WPS 免费版 PDF 转换额度调整，替代方案搜索量上升</h4><p>免费账户每月转换次数下调后，SumatraPDF 与 LibreOffice 条目访问量明显增加。</p><time>2026-11-20</time></div>
+          </article>
+          <article class="news">
+            <img src="https://picsum.photos/seed/mianfei-news-list/600/400" width="600" height="400" loading="lazy" alt="Windows 11 装机软件清单表格">
+            <div><h4>Win11 装机清单更新到第 6 版，新增驱动备份环节</h4><p>清单从 15 款扩充到 18 款，补充了驱动备份与系统还原点设置步骤。</p><time>2026-11-18</time></div>
+          </article>
+          <article class="news">
+            <img src="https://picsum.photos/seed/mianfei-news-av1/600/400" width="600" height="400" loading="lazy" alt="开源剪辑软件导出参数设置界面">
+            <div><h4>开源剪辑软件集中支持 AV1 编码，导出时间缩短</h4><p>Shotcut 与 Kdenlive 在 10 月版本中先后加入硬件编码，实测导出提速约三成。</p><time>2026-11-15</time></div>
+          </article>
+          <article class="news">
+            <img src="https://picsum.photos/seed/mianfei-news-download/600/400" width="600" height="400" loading="lazy" alt="软件下载页面选择官方直链示意">
+            <div><h4>下载站捆绑安装投诉集中，社区整理官方直链清单</h4><p>多个论坛发起“只认官网”倡议，整理常用软件的官方发布页与校验方式。</p><time>2026-11-12</time></div>
+          </article>
+          <article class="news">
+            <img src="https://picsum.photos/seed/mianfei-news-keepass/600/400" width="600" height="400" loading="lazy" alt="本地密码数据库加密设置界面">
+            <div><h4>本地密码管理器使用率上升，KeePassXC 条目访问翻倍</h4><p>用户更关注数据是否存放在自己设备上，本地数据库类工具关注度持续走高。</p><time>2026-11-08</time></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 10 相关推荐 -->
+      <section id="reco" aria-labelledby="recoTitle">
+        <div class="sec-head">
+          <div>
+            <h2 id="recoTitle">延伸方向推荐</h2>
+            <p class="sub">按用途延伸的具体方向，不是热门条目重复</p>
+          </div>
+        </div>
+        <div class="reco">
+          <a href="#deep">系统重装前的软件备份清单<em>装机</em></a>
+          <a href="#guide">办公文档格式兼容性检查<em>办公</em></a>
+          <a href="#picks">本地视频字幕挂载方案<em>影音</em></a>
+          <a href="#faq">便携版软件的文件关联问题<em>绿色版</em></a>
+          <a href="#deep">开源项目的活跃度判断方法<em>开源</em></a>
+          <a href="#news">免费额度调整后的替代路径<em>替代</em></a>
+          <a href="#community">批量卸载与残留清理流程<em>维护</em></a>
+          <a href="#guide">多设备笔记同步的本地方案<em>效率</em></a>
+        </div>
+      </section>
+
+      <!-- 11 热门榜单 + 时间线 -->
+      <section id="rank" aria-labelledby="rankTitle">
+        <div class="sec-head">
+          <div>
+            <h2 id="rankTitle">本月下载热度榜与条目时间线</h2>
+            <p class="sub">统计截至 2026 年 11 月 25 日</p>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="panel">
+            <div class="panel-title">11 月下载热度榜</div>
+            <div class="rank-list">
+              <div class="rank-item"><span class="rank-no t1">1</span><div><b>7-Zip 压缩工具</b><span>系统工具 · 开源</span></div><span class="v">9.2k</span></div>
+              <div class="rank-item"><span class="rank-no t2">2</span><div><b>VLC 媒体播放器</b><span>影音图像 · 开源</span></div><span class="v">8.6k</span></div>
+              <div class="rank-item"><span class="rank-no t3">3</span><div><b>LibreOffice 办公套件</b><span>办公效率 · 免费</span></div><span class="v">7.9k</span></div>
+              <div class="rank-item"><span class="rank-no">4</span><div><b>Snipaste 截图贴图</b><span>系统工具 · 免安装</span></div><span class="v">6.4k</span></div>
+              <div class="rank-item"><span class="rank-no">5</span><div><b>Everything 文件搜索</b><span>系统工具 · 免费</span></div><span class="v">5.8k</span></div>
+              <div class="rank-item"><span class="rank-no">6</span><div><b>SumatraPDF 阅读器</b><span>办公效率 · 开源</span></div><span class="v">4.7k</span></div>
+              <div class="rank-item"><span class="rank-no">7</span><div><b>DaVinci Resolve 免费版</b><span>影音图像 · 免费版</span></div><span class="v">4.1k</span></div>
+              <div class="rank-item"><span class="rank-no">8</span><div><b>Geek Uninstaller</b><span>系统工具 · 免费</span></div><span class="v">3.5k</span></div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-title">条目入库时间线</div>
+            <div class="timeline">
+              <div class="tl-item"><time>2026-11-25</time><b>7-Zip 24.09 与 KeePassXC 2.7.9 更新入库</b><p>补充分卷校验与自动填充白名单说明。</p></div>
+              <div class="tl-item"><time>2026-11-23</time><b>Everything 1.5 正式版入库</b><p>新增移动硬盘索引重建的注意事项。</p></div>
+              <div class="tl-item"><time>2026-11-20</time><b>FreeFileSync 12.9 同步工具更新</b><p>修复中文路径对比卡顿问题。</p></div>
+              <div class="tl-item"><time>2026-11-15</time><b>Obsidian 个人免费政策说明补充</b><p>注明商用环境授权要求。</p></div>
+              <div class="tl-item"><time>2026-11-08</time><b>本地密码管理专题上线</b><p>收录 KeePassXC 与配套浏览器扩展说明。</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 右栏 -->
+    <aside class="side-right" aria-label="辅助信息">
+      <div class="panel">
+        <div class="panel-title">本周热搜条目</div>
+        <div class="hot-list">
+          <div class="hot-item"><em>1</em><div><b>7-Zip 分卷压缩怎么设置</b><span>系统工具</span></div></div>
+          <div class="hot-item"><em>2</em><div><b>LibreOffice 导出 docx 排版错位</b><span>办公效率</span></div></div>
+          <div class="hot-item"><em>3</em><div><b>VLC 挂载字幕乱码</b><span>影音图像</span></div></div>
+          <div class="hot-item"><em>4</em><div><b>Snipaste 贴图快捷键</b><span>系统工具</span></div></div>
+          <div class="hot-item"><em>5</em><div><b>Win11 装机必备清单</b><span>装机</span></div></div>
+          <div class="hot-item"><em>6</em><div><b>免费 PDF 转 Word 工具对比</b><span>办公效率</span></div></div>
+          <div class="hot-item"><em>7</em><div><b>绿色版软件无法关联文件</b><span>绿色版</span></div></div>
+          <div class="hot-item"><em>8</em><div><b>DaVinci 免费版导出限制</b><span>影音图像</span></div></div>
+        </div>
+      </div>
+
+      <div class="side-note">
+        <h4>条目收录标准</h4>
+        <p>只收录提供官方下载渠道、无强制付费墙、且最近一年内有版本更新的软件。开源项目额外核对代码仓库活跃度。</p>
+        <div class="kv"><b>授权</b><span>开源 / 官方免费 / 个人免费</span></div>
+        <div class="kv"><b>平台</b><span>Windows · macOS · 移动端</span></div>
+        <div class="kv"><b>更新</b><span>11 月 25 日校对</span></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">装机清单入口</div>
+        <div class="channel-list">
+          <a href="#guide"><i aria-hidden="true"></i>Windows 11 装机 18 款</a>
+          <a href="#guide"><i aria-hidden="true"></i>办公本轻量软件组合</a>
+          <a href="#guide"><i aria-hidden="true"></i>剪辑入门软件四件套</a>
+          <a href="#guide"><i aria-hidden="true"></i>U 盘随身便携工具包</a>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+</div>
+
+<!-- 页尾 -->
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="logo-row">
+          <svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true">
+            <rect x="2" y="4" width="36" height="32" rx="8" fill="#1f4fd8"/>
+            <path d="M12 15.5h11.5a4.5 4.5 0 0 1 0 9H17" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+            <path d="M15 21l-3.6 3.6L15 28.2" stroke="#ffb98f" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="27.5" cy="14" r="2.4" fill="#7dffb9"/>
+          </svg>
+          <span class="brand-name">免费软件之家</span>
+        </div>
+        <p>面向学生、办公族与自装系统用户的免费软件条目库，按场景整理开源工具、官方免费版与正版替代方案，并标注安装注意事项。</p>
+      </div>
+      <div class="foot-col">
+        <h5>软件分类</h5>
+        <a href="#categories">系统工具</a>
+        <a href="#categories">办公效率</a>
+        <a href="#categories">影音图像</a>
+        <a href="#categories">安全隐私</a>
+        <a href="#categories">网络传输</a>
+      </div>
+      <div class="foot-col">
+        <h5>内容栏目</h5>
+        <a href="#picks">精选推荐</a>
+        <a href="#updates">最新更新</a>
+        <a href="#deep">深度解析</a>
+        <a href="#guide">体验指南</a>
+        <a href="#faq">常见问答</a>
+      </div>
+      <div class="foot-col">
+        <h5>社区与榜单</h5>
+        <a href="#community">用户评论</a>
+        <a href="#news">相关资讯</a>
+        <a href="#rank">下载热度榜</a>
+        <a href="#reco">延伸推荐</a>
+        <a href="#overview">领域概览</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>本站条目信息由编辑整理，软件授权与功能以各项目官方发布为准；页面内热度、评分等数据为示例统计，不构成下载或购买建议。</span>
+      <span>© 2026 免费软件之家 · 内容校对日期 2026-11-25</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端菜单 */
+  var toggle = document.getElementById('menuToggle');
+  var nav = document.getElementById('headNav');
+  if(toggle && nav){
+    toggle.addEventListener('click', function(){
+      var open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    nav.addEventListener('click', function(e){
+      if(e.target.tagName === 'A'){ nav.classList.remove('open'); toggle.setAttribute('aria-expanded','false'); }
+    });
+  }
+
+  /* 分类筛选 */
+  var grid = document.getElementById('pickGrid');
+  var catGrid = document.getElementById('catGrid');
+  var note = document.getElementById('filterNote');
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
+
+  function applyFilter(cat){
+    var shown = 0;
+    cards.forEach(function(card){
+      var tags = card.getAttribute('data-tags') || '';
+      var ok = (cat === 'all') || tags.indexOf(cat) !== -1;
+      card.style.display = ok ? '' : 'none';
+      if(ok) shown++;
+    });
+    if(note){
+      note.innerHTML = cat === 'all'
+        ? '当前显示 <b>全部 ' + shown + ' 条</b> 精选条目'
+        : '当前筛选「<b>' + cat + '</b>」，共 <b>' + shown + ' 条</b> 条目';
+    }
+  }
+
+  if(catGrid){
+    catGrid.addEventListener('click', function(e){
+      var btn = e.target.closest('button.cat');
+      if(!btn) return;
+      Array.prototype.forEach.call(catGrid.querySelectorAll('.cat'), function(b){
+        b.classList.remove('on');
+      });
+      btn.classList.add('on');
+      applyFilter(btn.getAttribute('data-cat'));
+    });
+  }
+
+  /* 本地内容查找 */
+  var input = document.getElementById('searchInput');
+  var btn = document.getElementById('searchBtn');
+  function doSearch(){
+    var q = (input.value || '').trim().toLowerCase();
+    if(!q){ applyFilter('all'); return; }
+    var shown = 0;
+    cards.forEach(function(card){
+      var text = (card.textContent + ' ' + (card.getAttribute('data-tags')||'')).toLowerCase();
+      var ok = text.indexOf(q) !== -1;
+      card.style.display = ok ? '' : 'none';
+      if(ok) shown++;
+    });
+    Array.prototype.forEach.call(catGrid.querySelectorAll('.cat'), function(b){ b.classList.remove('on'); });
+    var allBtn = catGrid.querySelector('[data-cat="all"]');
+    if(allBtn) allBtn.classList.add('on');
+    if(note){
+      note.innerHTML = shown > 0
+        ? '查找「<b>' + q + '</b>」，命中 <b>' + shown + ' 条</b> 精选条目'
+        : '查找「<b>' + q + '</b>」没有匹配条目，可换关键词或查看全部条目';
+    }
+  }
+  if(btn && input){
+    btn.addEventListener('click', doSearch);
+    input.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); doSearch(); } });
+    input.addEventListener('input', function(){ if(!input.value.trim()) applyFilter('all'); });
+  }
+})();
+</script>
+</body>
+                                                                                                                                                                                            </html>
